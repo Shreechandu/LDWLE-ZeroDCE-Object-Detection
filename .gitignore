@@ -1,0 +1,55 @@
+# Dataset (do not commit raw ExDark images or annotations)
+exdark_data/
+ExDark/
+ExDark_Anno/
+
+# Outputs, experiment artifacts, logs, and checkpoints
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.weights
+*.log
+
+# Excluded reference/schedule PDFs (not for public redistribution)
+docs/LDWLE_Base_paper.pdf
+docs/AIML_MRG_Major_Project_STAGE2_Schedule_2026.pdf
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+._*
+__MACOSX/
+.vscode/
+.idea/
+*.swp
+*.swo

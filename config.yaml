@@ -1,0 +1,98 @@
+# Central Configuration for LDWLE (Self-Supervised Driven Low-Light Object Detection)
+# Leave dataset paths as null to auto-discover across Kaggle, Google Colab, or Local setups,
+# or set explicit paths / environment variables (LDWLE_IMAGE_ROOT, LDWLE_ANNOTATION_ROOT, LDWLE_OUTPUT_DIR).
+
+paths:
+  image_root: null
+  annotation_root: null
+  output_dir: "./outputs"
+  split_manifest: "./outputs/split_manifest.json"
+
+seed: 42
+
+dataset:
+  val_fraction: 0.15
+  test_fraction: 0.15
+  stratified_split: true
+  num_workers: 2
+  classes:
+    - Bicycle
+    - Boat
+    - Bottle
+    - Bus
+    - Car
+    - Cat
+    - Chair
+    - Cup
+    - Dog
+    - Motorbike
+    - People
+    - Table
+
+model:
+  image_size: 320
+  enhancer_channels: 32
+  enhancer_iterations: 8
+  pretrained_detector: true
+  enhancement_mode: "joint"   # "joint" (ZeroDCE + SSDLite320) or "detector_only" (ablation baseline)
+
+losses:
+  enh_loss_weight: 0.01       # Weight lambda_enh applied to Zero-DCE self-supervised loss alongside detection loss
+  spatial_weight: 10.0
+  exposure_weight: 10.0
+  exposure_target: 0.6
+  color_weight: 5.0
+  smooth_weight: 20.0
+  loss_variant: "notebook_l1" # "notebook_l1" (existing behavior) or "zerodce_l2" (L2 spatial/TV matching Guo et al.)
+
+training:
+  run_mode: "train_fresh"     # "train_fresh", "resume", or "evaluate"
+  experiment_name: "baseline_exp_a"
+  epochs: 10
+  batch_size: 4
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  grad_clip_norm: 5.0
+  use_amp: true               # Automatically disabled on CPU
+  scheduler: "cosine"         # "none", "cosine", or "plateau"
+  early_stopping_patience: 0  # 0 disables early stopping; >0 stops after N epochs without val improvement
+
+evaluation:
+  score_threshold: 0.35
+  iou_threshold: 0.50
+  max_detections_per_image: 100
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  default_confidence: 0.35
+
+experiments:
+  exp_a_baseline:
+    description: "Baseline: 320px, lr=1e-4, batch=4, 10 epochs"
+    image_size: 320
+    lr: 1.0e-4
+    batch_size: 4
+    epochs: 10
+    early_stopping_patience: 0
+  exp_b_lr_5e5:
+    description: "Lower learning rate: 320px, lr=5e-5, batch=4, 10 epochs"
+    image_size: 320
+    lr: 5.0e-5
+    batch_size: 4
+    epochs: 10
+    early_stopping_patience: 0
+  exp_c_20epochs_es:
+    description: "Extended schedule + early stopping: 320px, lr=1e-4, batch=4, up to 20 epochs"
+    image_size: 320
+    lr: 1.0e-4
+    batch_size: 4
+    epochs: 20
+    early_stopping_patience: 5
+  exp_d_size_480:
+    description: "Higher resolution: 480px, lr=1e-4, batch=2 (GPU memory dependent), 10 epochs"
+    image_size: 480
+    lr: 1.0e-4
+    batch_size: 2
+    epochs: 10
+    early_stopping_patience: 0
