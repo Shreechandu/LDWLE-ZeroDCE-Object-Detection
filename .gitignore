@@ -5,6 +5,7 @@ ExDark_Anno/
 
 # Outputs, experiment artifacts, logs, and checkpoints
 outputs/
+checkpoints/
 *.pth
 *.pt
 *.ckpt
@@ -20,6 +21,7 @@ docs/AIML_MRG_Major_Project_STAGE2_Schedule_2026.pdf
 # Virtual environments
 .venv/
 venv/
+.ldwle_venv/
 env/
 ENV/
 
