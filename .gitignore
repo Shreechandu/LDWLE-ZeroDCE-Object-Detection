@@ -1,0 +1,25 @@
+# Python environments
+.venv/
+venv/
+.ldwle_venv/
+
+# Dataset
+exdark_data/
+ExDark/
+ExDark_Anno/
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Training outputs and checkpoints
+outputs/
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+
+# System files
+.DS_Store
+Thumbs.db
